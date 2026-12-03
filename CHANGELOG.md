@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.6.0](https://github.com/pelotech/foundation/compare/v6.5.4...v6.6.0) (2026-12-03)
+
+
+### Features
+
+* add traefik-hardened component for FIPS 140-3 mode and TLS 1.3 minimum ([#668](https://github.com/pelotech/foundation/issues/668)) ([21a214c](https://github.com/pelotech/foundation/commit/21a214ca193cd8b10547ffb7384965b3df736baa))
+
 ## [6.5.4](https://github.com/pelotech/foundation/compare/v6.5.3...v6.5.4) (2026-10-24)
 
 
