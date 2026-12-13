@@ -1,5 +1,32 @@
 # Changelog
 
+## [6.6.1](https://github.com/pelotech/foundation/compare/v6.6.0...v6.6.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* **argocd:** run import-gpg-key on the installed Argo CD image ([#685](https://github.com/pelotech/foundation/issues/685)) ([0051f34](https://github.com/pelotech/foundation/commit/0051f34d120831941b2200876fb2721da6a001ba))
+
+
+### Chores
+
+* add actionlint, zizmor and secret/large-file hooks ([#673](https://github.com/pelotech/foundation/issues/673)) ([cf5cae8](https://github.com/pelotech/foundation/commit/cf5cae823d4ec6a69d2ac7aabb9ad9dbf8533a24))
+* **config:** migrate Renovate config ([#666](https://github.com/pelotech/foundation/issues/666)) ([e036038](https://github.com/pelotech/foundation/commit/e036038a89334dfb57af7f130882a62a058f27fb))
+* **deps:** update alpine/helm docker tag to v4.3.3 ([#675](https://github.com/pelotech/foundation/issues/675)) ([cf3bfd6](https://github.com/pelotech/foundation/commit/cf3bfd6071bee8af425493cf7d2edd137edff210))
+* **deps:** update dependency argoproj/argo-cd to v3.6.4 ([#678](https://github.com/pelotech/foundation/issues/678)) ([c9f0e0d](https://github.com/pelotech/foundation/commit/c9f0e0dfb3934a900275c8ff310b650665b7f055))
+* **deps:** update dependency helmfile/vals to v0.53.0 ([#679](https://github.com/pelotech/foundation/issues/679)) ([5b4e25e](https://github.com/pelotech/foundation/commit/5b4e25e1ff23508c97e9f15c9af9d534b55eb0c5))
+* **deps:** update dependency jkroepke/helm-secrets to v4.7.11 ([#658](https://github.com/pelotech/foundation/issues/658)) ([a389198](https://github.com/pelotech/foundation/commit/a389198342c814705ac47be77f7fc48064746a4e))
+* **deps:** update googleapis/release-please-action action to v5.0.2 ([#677](https://github.com/pelotech/foundation/issues/677)) ([0dde3b0](https://github.com/pelotech/foundation/commit/0dde3b09e3e098b5b76816bec20771ca2ecefad5))
+* **deps:** update helm release argo-workflows to v2.0.21 ([#665](https://github.com/pelotech/foundation/issues/665)) ([af0ffae](https://github.com/pelotech/foundation/commit/af0ffae4ba5ba69211633c139d501831b7ccb8e4))
+* **deps:** update helm release argocd-image-updater to v1.5.0 ([#682](https://github.com/pelotech/foundation/issues/682)) ([eafdfd6](https://github.com/pelotech/foundation/commit/eafdfd66134c94c5126b6a2440a505232be00bd8))
+* **deps:** update helm release aws-load-balancer-controller to v3.7.1 ([#656](https://github.com/pelotech/foundation/issues/656)) ([51c4546](https://github.com/pelotech/foundation/commit/51c4546dfda219ecc2405d4a9500d0e6577f1227))
+* **deps:** update helm release external-dns to v1.24.0 ([#680](https://github.com/pelotech/foundation/issues/680)) ([5e7ee37](https://github.com/pelotech/foundation/commit/5e7ee37415019fd19ae1afb12075659cc7e0024c))
+* **deps:** update helm release reloader to v2.2.21 ([#661](https://github.com/pelotech/foundation/issues/661)) ([d37231f](https://github.com/pelotech/foundation/commit/d37231f77adb22b32656d3b44abe0202d074bbca))
+* **deps:** update helm release trivy-operator to v0.39.0 ([#664](https://github.com/pelotech/foundation/issues/664)) ([6ff80ad](https://github.com/pelotech/foundation/commit/6ff80ad672fd085f4e26331043aaf931b2332d80))
+* **renovate:** wait 7 days for releases and group hook and action updates ([#681](https://github.com/pelotech/foundation/issues/681)) ([57b8dbd](https://github.com/pelotech/foundation/commit/57b8dbd5ee7e9598559dda24deadeddf9d27e5c4))
+* replace devenv with a nix flake dev shell ([#671](https://github.com/pelotech/foundation/issues/671)) ([b871401](https://github.com/pelotech/foundation/commit/b8714013cda90541c598226b6914f65d79c4ab1f))
+* run the hooks with prek in the nix dev shell ([#672](https://github.com/pelotech/foundation/issues/672)) ([65dd5ec](https://github.com/pelotech/foundation/commit/65dd5ecd5fb634785aef77fd0db582cbb2d521d6))
+
 ## [6.6.0](https://github.com/pelotech/foundation/compare/v6.5.4...v6.6.0) (2026-12-03)
 
 
