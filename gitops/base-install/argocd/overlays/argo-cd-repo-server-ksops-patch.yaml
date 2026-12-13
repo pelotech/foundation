@@ -83,8 +83,9 @@ spec:
             - name: custom-tools
               mountPath: /custom-tools
         # Import the private gpg key from the secret into argocd
+        # image is copied from the repo-server container by the replacement in
+        # ../kustomization.yaml, so it always matches the installed Argo CD version.
         - name: import-gpg-key
-          image: quay.io/argoproj/argocd:v3.5.6@sha256:8e5cc5bb008df8a09dba439462e58c94c55b7735888d3ebde0c25fc05e4e5335
           command: ["/bin/sh", "-c"]
           args:
             - "gpg --import /sops-gpg/sops.asc || true"
