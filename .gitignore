@@ -35,7 +35,6 @@ terraform.rc
 
 .idea/*
 
-# Devenv
+# direnv; .devenv* is leftover state from the old devenv setup
 .devenv*
-devenv.local.nix
 .direnv

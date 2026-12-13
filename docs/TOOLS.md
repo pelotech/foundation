@@ -6,17 +6,13 @@ This is a list of all required tools and optional suggested tools.
 
 ### Tools
 
-This project manages all of it's development dependencies with [devenv](https://devenv.sh). Follow the [Getting Started Guide](https://devenv.sh/getting-started/) to install devenv (and nix) and then run
+This project manages its development dependencies with a Nix flake (`flake.nix`). Install [Nix](https://nixos.org/download) and [direnv](https://direnv.net), then run `direnv allow` (or `nix develop` without direnv) to get a shell with every project dependency.
 
-```
-devenv shell
-```
-To bring up a shell with all necessary project dependencies.
+Install the git hooks with `prek install --hook-type pre-commit --hook-type commit-msg`.
 
 
 #### Required
 
-* **terraform**: (provision base kubernetes cluster and roles)
 * **kubernetes (EKS)**: The core component of the system, EKS provides a managed Kubernetes control plane to run containerized applications.
 * **helm**: A package manager for Kubernetes
 * **kustomize**: A tool for customizing Kubernetes configurations.
@@ -26,12 +22,11 @@ To bring up a shell with all necessary project dependencies.
 
 #### Suggested
 
-1. **Pre-commit**: Pre-commit is a tool that allows you to set up and enforce code quality checks before each commit. It helps catch issues early on and ensures that only clean and well-formatted code is committed. To use pre-commit, you need to define a configuration file (`.pre-commit-config.yaml`) in your project, specifying the hooks or checks you want to run before committing.
+1. **Pre-commit (run with [prek](https://github.com/j178/prek))**: Pre-commit is a tool that allows you to set up and enforce code quality checks before each commit. It helps catch issues early on and ensures that only clean and well-formatted code is committed. To use pre-commit, you need to define a configuration file (`.pre-commit-config.yaml`) in your project, specifying the hooks or checks you want to run before committing.
 
 1. **Git commit message linting (with pre-commit)**: Git commit message linting is a practice of enforcing specific rules or guidelines for writing commit messages. By using a commit message linter, you can ensure that commit messages follow a consistent format, contain relevant information, and provide meaningful context about the changes made. Tools like Commitlint or Husky can be used to enforce commit message standards in your Git workflow.
 
 1. **Linting (with pre-commit)**: Linting is the process of analyzing your code for potential errors, bugs, or stylistic issues. By using a linter, you can automatically identify and fix common coding mistakes, enforce coding conventions, and improve code readability.
-    * tflint - linting for terraform
     * yamlint - linting for yaml
     * helm-lint - linting for helm charts
 
@@ -40,10 +35,6 @@ To bring up a shell with all necessary project dependencies.
 1. **Backstage**: Backstage is an open-source platform developed by Spotify for managing software development projects. It provides a unified interface for developers, making it easier to visualize and understand the various components of your project. Backstage can be used to document APIs, services, and infrastructure, making it a valuable tool for improving code quality through better project management and collaboration.
 
 1. **mkdocs (with backstage)**: MkDocs is a fast, simple, and straightforward static site generator for creating documentation websites.
-
-1. **Devcontainers**: Devcontainers enable developers to define and share consistent development environments using Docker containers. By using devcontainers, you can ensure that everyone on your team has the same development setup, reducing environment-related issues and improving code quality.
-
-1. **Github Actions (with devcontainer)**: Using devcontainers as the build primitive you can move the build from CI system to CI system with little effort. All the dependencies are defined in a portable way.
 
 1. **MkDocs**: MkDocs is a static site generator that allows you to create beautiful documentation sites for your projects. It uses Markdown files as the source content and generates HTML-based documentation with a clean and user-friendly interface. MkDocs simplifies the process of documenting your codebase, making it easier for developers to understand and contribute to your project.
 
