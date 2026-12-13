@@ -60,3 +60,19 @@ patches:
     kind: Deployment
     name: argocd-repo-server
     version: v1
+
+# Run import-gpg-key on the same image as the repo-server it prepares, taken
+# from the upstream install manifest, so there is no second Argo CD version to bump.
+replacements:
+- source:
+    kind: Deployment
+    name: argocd-repo-server
+    fieldPath: spec.template.spec.containers.[name=argocd-repo-server].image
+  targets:
+  - select:
+      kind: Deployment
+      name: argocd-repo-server
+    fieldPaths:
+    - spec.template.spec.initContainers.[name=import-gpg-key].image
+    options:
+      create: true
