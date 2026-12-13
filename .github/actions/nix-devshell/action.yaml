@@ -1,0 +1,18 @@
+---
+name: nix-devshell
+description: "install nix and put the flake dev shell tools on PATH"
+inputs:
+  gh-token:
+    description: github token for nix downloads
+    default: ${{ github.token }}
+
+runs:
+  using: 'composite'
+  steps:
+    - uses: cachix/install-nix-action@382a9ed9481c7c1f94f68b72ef105b3417c73877 # v32.1.0
+      with:
+        github_access_token: ${{ inputs.gh-token }}
+
+    - name: Put nix devshell tools on PATH
+      shell: bash
+      run: nix develop -c printenv PATH >> "$GITHUB_PATH" # zizmor: ignore[github-env]
