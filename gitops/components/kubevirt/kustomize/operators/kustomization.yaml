@@ -2,10 +2,10 @@ apiVersion: kustomize.config.k8s.io/v1beta1
 kind: Kustomization
 
 resources:
-  # renovate: datasource=github-releases packageName=kubevirt/kubevirt
-  - https://github.com/kubevirt/kubevirt/releases/download/v1.9.1/kubevirt-operator.yaml
-  # renovate: datasource=github-releases packageName=kubevirt/containerized-data-importer
-  - https://github.com/kubevirt/containerized-data-importer/releases/download/v1.66.1/cdi-operator.yaml
+  # These pinned release assets are vendored because Kustomize does not support
+  # GitHub release download URLs as remote resources.
+  - kubevirt-operator-v1.9.1.yaml
+  - cdi-operator-v1.66.1.yaml
 
 commonAnnotations:
   argocd.argoproj.io/sync-wave: "-10"
