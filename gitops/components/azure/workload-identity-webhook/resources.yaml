@@ -16,7 +16,7 @@ spec:
   source:
     chart: workload-identity-webhook
     repoURL: https://azure.github.io/azure-workload-identity/charts
-    targetRevision: 1.6.1
+    targetRevision: 1.6.3
     helm:
       releaseName: workload-identity-webhook
       valuesObject:
