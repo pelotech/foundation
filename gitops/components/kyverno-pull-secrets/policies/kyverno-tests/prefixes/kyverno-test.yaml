@@ -1,0 +1,47 @@
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: image-pull-secrets
+policies:
+  - rendered.yaml
+resources:
+  - serviceaccounts.yaml
+  - namespaces.yaml
+context: context.yaml
+results:
+  - policy: sync-secret-registry-creds
+    isGeneratingPolicy: true
+    resources:
+      - b-team
+    kind: Namespace
+    result: pass
+    generatedResource: generated-secrets-b-team.yaml
+  - policy: sync-secret-registry-creds
+    isGeneratingPolicy: true
+    resources:
+      - api
+    kind: Namespace
+    result: pass
+    generatedResource: generated-secrets-api.yaml
+  - policy: sync-secret-registry-creds
+    isGeneratingPolicy: true
+    resources:
+      - argocd
+    kind: Namespace
+    result: skip
+  - policy: sync-default-sa-image-pull-secrets
+    isMutatingPolicy: true
+    resources:
+      - a-team/default
+      - b-team/default
+      - c-team/default
+    kind: ServiceAccount
+    result: pass
+    patchedResources: patched-serviceaccounts.yaml
+  - policy: sync-default-sa-image-pull-secrets
+    isMutatingPolicy: true
+    resources:
+      - argocd/default
+    kind: ServiceAccount
+    result: skip
+variables: variables.yaml

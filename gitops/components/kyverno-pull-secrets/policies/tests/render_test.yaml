@@ -1,0 +1,45 @@
+suite: render
+templates:
+  - templates/generating-policies.yaml
+  - templates/default-service-account.yaml
+  - templates/rbac.yaml
+tests:
+  - it: renders one GeneratingPolicy per clones key
+    template: templates/generating-policies.yaml
+    asserts:
+      - hasDocuments:
+          count: 2
+      - isKind:
+          of: GeneratingPolicy
+    values:
+      - ../kyverno-tests/prefixes/values.yaml
+  - it: renders the default ServiceAccount policy with one condition per secret
+    template: templates/default-service-account.yaml
+    asserts:
+      - isKind:
+          of: MutatingPolicy
+      - matchRegex:
+          path: spec.variables[0].expression
+          pattern: "(?s)\\['github-pull-secret'\\].*\\['harbor-pull-secret'\\]"
+    values:
+      - ../kyverno-tests/prefixes/values.yaml
+  - it: skips the default ServiceAccount policy when no entry asks for it
+    template: templates/default-service-account.yaml
+    set:
+      clones:
+        a:
+          - namespaces:
+              names: [x]
+            secrets: [s]
+    asserts:
+      - hasDocuments:
+          count: 0
+  - it: fails on an entry without a namespace matcher
+    template: templates/generating-policies.yaml
+    set:
+      clones:
+        a:
+          - namespaces: {}
+            secrets: [s]
+    asserts:
+      - failedTemplate: {}

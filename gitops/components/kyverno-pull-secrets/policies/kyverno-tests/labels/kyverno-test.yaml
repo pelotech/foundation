@@ -1,0 +1,39 @@
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Test
+metadata:
+  name: labels
+policies:
+  - rendered.yaml
+resources:
+  - namespaces.yaml
+  - serviceaccounts.yaml
+context: context.yaml
+results:
+  - policy: sync-secret-registry-creds
+    isGeneratingPolicy: true
+    resources:
+      - labeled
+    kind: Namespace
+    result: pass
+    generatedResource: generated.yaml
+  - policy: sync-secret-registry-creds
+    isGeneratingPolicy: true
+    resources:
+      - other-label
+      - no-labels
+    kind: Namespace
+    result: skip
+  - policy: sync-default-sa-image-pull-secrets
+    isMutatingPolicy: true
+    resources:
+      - labeled/default
+    kind: ServiceAccount
+    result: pass
+    patchedResources: patched.yaml
+  - policy: sync-default-sa-image-pull-secrets
+    isMutatingPolicy: true
+    resources:
+      - no-labels/default
+    kind: ServiceAccount
+    result: skip
+variables: variables.yaml

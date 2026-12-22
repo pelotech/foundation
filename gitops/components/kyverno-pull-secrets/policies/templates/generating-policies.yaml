@@ -1,0 +1,45 @@
+{{- range $name, $entries := .Values.clones }}
+{{- $secrets := list }}
+{{- range $entries }}{{ range .secrets }}{{ $secrets = append $secrets . | uniq }}{{ end }}{{ end }}
+---
+apiVersion: policies.kyverno.io/v1
+kind: GeneratingPolicy
+metadata:
+  name: {{ $name }}
+  annotations:
+    policies.kyverno.io/title: Copy {{ join ", " $secrets }} from the {{ $.Values.sourceNamespace }} namespace
+    policies.kyverno.io/category: Container Registry Credentials
+    policies.kyverno.io/subject: Secret
+spec:
+  evaluation:
+    synchronize:
+      enabled: true
+    generateExisting:
+      enabled: true
+  matchConstraints:
+    resourceRules:
+      - apiGroups: [""]
+        apiVersions: ["v1"]
+        operations: ["CREATE", "UPDATE"]
+        resources: ["namespaces"]
+  matchConditions:
+    - name: pull-secret-namespaces
+      expression: >-
+        {{- range $i, $e := $entries }}{{ if $i }} ||{{ end }}
+        {{ include "kyverno-pull-secrets.cond" (dict "ns" $e.namespaces "obj" "object") }}
+        {{- end }}
+  variables:
+    - name: nsName
+      expression: object.metadata.name
+    {{- range $secrets }}
+    - name: {{ include "kyverno-pull-secrets.var" . }}
+      expression: resource.Get("v1", "secrets", "{{ $.Values.sourceNamespace }}", "{{ . }}")
+    {{- end }}
+  generate:
+    - expression: >-
+        generator.Apply(variables.nsName,
+        {{- range $entries }}
+          {{ include "kyverno-pull-secrets.cond" (dict "ns" .namespaces "obj" "object") }} ? [{{ range $i, $s := .secrets }}{{ if $i }}, {{ end }}variables.{{ include "kyverno-pull-secrets.var" $s }}{{ end }}] :
+        {{- end }}
+          [])
+{{- end }}

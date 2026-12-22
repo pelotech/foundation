@@ -25,7 +25,8 @@
               # kubernetes
               kubectl
               kustomize
-              kubernetes-helm
+              (wrapHelm kubernetes-helm { plugins = [ kubernetes-helmPlugins.helm-unittest ]; })
+              kyverno
               crossplane-cli
 
               # secrets

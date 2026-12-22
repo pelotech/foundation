@@ -1,0 +1,22 @@
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Context
+metadata:
+  name: argocd-pull-secrets
+spec:
+  resources:
+    - apiVersion: v1
+      kind: Secret
+      metadata:
+        name: github-pull-secret
+        namespace: argocd
+      type: kubernetes.io/dockerconfigjson
+      data:
+        .dockerconfigjson: Z2hjcg==
+    - apiVersion: v1
+      kind: Secret
+      metadata:
+        name: harbor-pull-secret
+        namespace: argocd
+      type: kubernetes.io/dockerconfigjson
+      data:
+        .dockerconfigjson: aGFyYm9y
