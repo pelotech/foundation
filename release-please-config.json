@@ -11,7 +11,8 @@
     "gitops/components/cert-manager/resources.yaml",
     "gitops/components/kubevirt/resources.yaml",
     "gitops/components/envoy-gateway/resources.yaml",
-    "gitops/components/harbor/resources.yaml"
+    "gitops/components/harbor/resources.yaml",
+    "gitops/components/kyverno-pull-secrets/resources.yaml"
   ],
   "packages": {
     ".": {}

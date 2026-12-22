@@ -12,3 +12,4 @@ ignore: |
   gitops/components/cert-manager/create-issuer/templates/create-issuer.yaml
   gitops/components/envoy-gateway/create-gateway/templates/gateway.yaml
   gitops/components/harbor/cluster-resources/templates/
+  gitops/components/kyverno-pull-secrets/policies/templates/
