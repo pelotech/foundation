@@ -29,7 +29,7 @@ spec:
               value: "4.7.11"
             # renovate: datasource=github-releases packageName=kubernetes/kubernetes
             - name: KUBECTL_VERSION
-              value: "1.37.1"
+              value: "1.38.0"
             # renovate: datasource=github-releases packageName=helmfile/vals
             - name: VALS_VERSION
               value: "0.53.0"
