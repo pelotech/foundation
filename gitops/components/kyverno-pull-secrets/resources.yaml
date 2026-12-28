@@ -1,0 +1,32 @@
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: kyverno-pull-secrets
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: utils
+  source:
+    repoURL: 'https://github.com/pelotech/foundation'
+    path: gitops/components/kyverno-pull-secrets/policies
+    targetRevision: v6.6.1 # x-release-please-version
+    helm:
+      releaseName: kyverno-pull-secrets
+      valuesObject:
+        sourceNamespace: argocd
+        clones: {}
+  destination:
+    namespace: kyverno
+    server: https://kubernetes.default.svc
+  syncPolicy:
+    syncOptions:
+      - SkipDryRunOnMissingResource=true
+    automated: {}
+    # On a first install the Kyverno CRDs and webhooks aren't ready yet when the policies sync.
+    retry:
+      limit: 5
+      backoff:
+        duration: 30s
+        factor: 2
+        maxDuration: 5m

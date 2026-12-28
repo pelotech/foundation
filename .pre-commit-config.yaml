@@ -27,3 +27,17 @@ repos:
   rev: v1.33.1
   hooks:
     - id: zizmor
+- repo: local
+  hooks:
+    - id: kyverno-pull-secrets-unittest
+      name: kyverno-pull-secrets helm unittest
+      entry: helm unittest gitops/components/kyverno-pull-secrets/policies
+      language: system
+      pass_filenames: false
+      files: ^gitops/components/kyverno-pull-secrets/policies/
+    - id: kyverno-pull-secrets-cli-test
+      name: kyverno-pull-secrets kyverno test
+      entry: gitops/components/kyverno-pull-secrets/policies/kyverno-tests/run.sh
+      language: system
+      pass_filenames: false
+      files: ^gitops/components/kyverno-pull-secrets/policies/

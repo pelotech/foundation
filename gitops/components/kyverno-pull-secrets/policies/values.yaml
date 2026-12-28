@@ -1,0 +1,5 @@
+# -- Namespace the source pull secrets live in.
+sourceNamespace: argocd
+
+# -- One GeneratingPolicy per key, see the README.
+clones: {}

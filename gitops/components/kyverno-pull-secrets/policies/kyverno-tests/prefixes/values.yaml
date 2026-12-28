@@ -1,0 +1,13 @@
+clones:
+  sync-secret-registry-creds:
+    - namespaces:
+        prefixes: [a-, b-, c-]
+      secrets: [github-pull-secret, harbor-pull-secret]
+      defaultServiceAccount: true
+    - namespaces:
+        names: [api]
+      secrets: [github-pull-secret]
+  sync-prod-pull-secret:
+    - namespaces:
+        names: [app-1, app-2]
+      secrets: [prod-pull-secret]

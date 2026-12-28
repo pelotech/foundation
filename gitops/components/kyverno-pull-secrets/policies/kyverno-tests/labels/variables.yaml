@@ -1,0 +1,10 @@
+apiVersion: cli.kyverno.io/v1alpha1
+kind: Values
+metadata:
+  name: values
+namespaceSelector:
+  - name: labeled
+    labels:
+      example.com/pull-secret: "true"
+  - name: no-labels
+    labels: {}

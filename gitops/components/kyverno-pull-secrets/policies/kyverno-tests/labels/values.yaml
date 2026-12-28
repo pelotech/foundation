@@ -1,0 +1,8 @@
+clones:
+  sync-secret-registry-creds:
+    - namespaces:
+        labels:
+          example.com/pull-secret: "true"
+      secrets:
+        - github-pull-secret
+      defaultServiceAccount: true
