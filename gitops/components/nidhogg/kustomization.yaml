@@ -8,7 +8,7 @@ patches:
   - path: overlays/nidhogg-controller-manager.yaml
     target:
       group: apps
-      kind: StatefulSet
+      kind: Deployment
       name: nidhogg-controller-manager
       version: v1
   - path: overlays/nidhogg-config-patch.yaml
