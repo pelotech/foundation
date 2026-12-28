@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.6.2](https://github.com/pelotech/foundation/compare/v6.6.1...v6.6.2) (2026-12-28)
+
+
+### Bug Fixes
+
+* **nidhogg:** target deployment in controller-manager patch ([#691](https://github.com/pelotech/foundation/issues/691)) ([b735d7b](https://github.com/pelotech/foundation/commit/b735d7b5f8b4b698e0a7760b15bd177c717c4e14))
+
 ## [6.6.1](https://github.com/pelotech/foundation/compare/v6.6.0...v6.6.1) (2026-12-13)
 
 
