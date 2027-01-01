@@ -26,5 +26,6 @@ data:
       "multusMasterCNI": "01-kube-ovn.conflist",
       "multusConfigFile": "auto",
       "socketDir": "/host/run/multus/",
+      "connectionLimit": 10,
       "readinessindicatorfile": "/host/etc/cni/net.d/01-kube-ovn.conflist"
     }
