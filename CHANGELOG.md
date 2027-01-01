@@ -1,5 +1,12 @@
 # Changelog
 
+## [6.6.3](https://github.com/pelotech/foundation/compare/v6.6.2...v6.6.3) (2027-01-01)
+
+
+### Chores
+
+* set multus connection limit to 10 ([#689](https://github.com/pelotech/foundation/issues/689)) ([80a9386](https://github.com/pelotech/foundation/commit/80a93865e41be291c425eadc99bdf460c37faad5))
+
 ## [6.6.2](https://github.com/pelotech/foundation/compare/v6.6.1...v6.6.2) (2026-12-28)
 
 
